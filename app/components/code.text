@@ -1,0 +1,523 @@
+- [x] Reverse a String
+
+function reverseString(str) {
+  return str.split('').reverse().join('');
+}
+
+console.log(reverseString("hello")); // "olleh"
+
+Without built-in methods
+
+function reverseString(str) {
+  let reversed = "";
+  for (let i = str.length - 1; i >= 0; i--) {
+    reversed += str[i];
+  }
+  return reversed;
+}
+
+
+ Check if a String Is a Palindrome
+
+function isPalindrome(str) {
+  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let left = 0, right = cleaned.length - 1;
+
+  while (left < right) {
+    if (cleaned[left] !== cleaned[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+
+- [x] Find the Largest Number in an Array
+
+function findLargestNumber(arr) {
+  if (arr.length === 0) return undefined;
+
+  let max = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > max) max = arr[i];
+  }
+  return max;
+}
+
+Optimized
+
+const findLargestNumber = arr =>
+  arr.length ? Math.max(...arr) : undefined;
+
+
+4️⃣ Remove Duplicates from an Array
+Using Set
+
+const removeDuplicates = arr => [...new Set(arr)];
+Manual approach
+
+function removeDuplicates(arr) {
+  const unique = [];
+  for (let item of arr) {
+    if (!unique.includes(item)) unique.push(item);
+  }
+  return unique;
+}
+
+5️⃣ Flatten a Nested Array
+Recursive
+
+function flattenArray(arr) {
+  let result = [];
+
+  for (const item of arr) {
+    if (Array.isArray(item)) {
+      result = result.concat(flattenArray(item));
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+Using .flat()
+
+const flattenArray = arr => arr.flat(Infinity);
+
+6️⃣ Check if Two Strings Are Anagrams
+
+function isAnagram(a, b) {
+  const normalize = s =>
+    s.toLowerCase().replace(/[^a-z0-9]/g, '').split('').sort().join('');
+
+  return normalize(a) === normalize(b);
+}
+
+7️⃣ Factorial of a Number
+
+function factorial(n) {
+  if (n < 0) return undefined;
+  if (n === 0 || n === 1) return 1;
+  return n * factorial(n - 1);
+}
+
+8️⃣ Fibonacci Number
+Recursive (simple)
+
+function fibonacci(n) {
+  if (n < 0) return undefined;
+  if (n <= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}
+Optimized (Memoization)
+
+function fibonacci(n, memo = {}) {
+  if (n < 0) return undefined;
+  if (n <= 1) return n;
+
+  if (memo[n]) return memo[n];
+
+  memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo);
+  return memo[n];
+}
+
+9️⃣ Merge Two Sorted Arrays
+
+function mergeSortedArrays(a, b) {
+  const result = [];
+  let i = 0, j = 0;
+
+  while (i < a.length && j < b.length) {
+    result.push(a[i] < b[j] ? a[i++] : b[j++]);
+  }
+
+  return result.concat(a.slice(i)).concat(b.slice(j));
+}
+
+🔟 Balanced Parentheses
+
+function isBalancedParentheses(str) {
+  const stack = [];
+
+  for (let ch of str) {
+    if (ch === '(') stack.push(ch);
+    else if (ch === ')') {
+      if (!stack.length) return false;
+      stack.pop();
+    }
+  }
+  return stack.length === 0;
+}
+
+1️⃣1️⃣ First Non-Repeated Character
+
+function firstNonRepeatedChar(str) {
+  const count = {};
+
+  for (let ch of str) count[ch] = (count[ch] || 0) + 1;
+  for (let ch of str) if (count[ch] === 1) return ch;
+
+  return null;
+}
+
+1️⃣2️⃣ Capitalize First Letter of Each Word
+
+function capitalizeWords(sentence) {
+  return sentence
+    .split(" ")
+    .map(w => w ? w[0].toUpperCase() + w.slice(1) : "")
+    .join(" ");
+}
+
+1️⃣3️⃣ Title Case
+
+function toTitleCase(str) {
+  return str
+    .toLowerCase()
+    .split(" ")
+    .map(w => w ? w[0].toUpperCase() + w.slice(1) : "")
+    .join(" ");
+}
+
+1️⃣4️⃣ Throttle Function
+
+function throttle(fn, delay) {
+  let lastCall = 0;
+
+  return function (...args) {
+    const now = Date.now();
+    if (now - lastCall >= delay) {
+      lastCall = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+1️⃣5️⃣ Deep Clone an Object
+
+function deepClone(obj) {
+  if (obj === null || typeof obj !== "object") return obj;
+
+  if (Array.isArray(obj)) {
+    return obj.map(item => deepClone(item));
+  }
+
+  const copy = {};
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      copy[key] = deepClone(obj[key]);
+    }
+  }
+  return copy;
+}
+
+1️⃣6️⃣ Check if Object Is Empty
+
+function isEmptyObject(obj) {
+  return obj &&
+    typeof obj === "object" &&
+    !Array.isArray(obj) &&
+    Object.keys(obj).length === 0;
+}
+
+1️⃣7️⃣ Shuffle an Array (Fisher–Yates)
+
+function shuffleArray(arr) {
+  const result = arr.slice();
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+1️⃣8️⃣ Second Largest Element
+
+function findSecondLargest(arr) {
+  if (arr.length < 2) return null;
+
+  let first = -Infinity, second = -Infinity;
+
+  for (let num of arr) {
+    if (num > first) {
+      second = first;
+      first = num;
+    } else if (num > second && num < first) {
+      second = num;
+    }
+  }
+
+  return second === -Infinity ? null : second;
+}
+
+1️⃣9️⃣ Count Duplicate Characters
+
+function countDuplicateChars(str) {
+  const freq = {};
+  for (let ch of str) freq[ch] = (freq[ch] || 0) + 1;
+
+  const duplicates = {};
+  for (let ch in freq) {
+    if (freq[ch] > 1) duplicates[ch] = freq[ch];
+  }
+  return duplicates;
+}
+
+2️⃣0️⃣ Two Sum (Optimized)
+
+function findTwoSum(arr, target) {
+  const map = new Map();
+
+  for (let num of arr) {
+    if (map.has(num)) return [num, map.get(num)];
+    map.set(target - num, num);
+  }
+
+  return null;
+}
+
+2️⃣1️⃣ Reverse a Singly Linked List
+
+function reverseLinkedList(head) {
+  let prev = null;
+  let curr = head;
+
+  while (curr) {
+    const next = curr.next;
+    curr.next = prev;
+    prev = curr;
+    curr = next;
+  }
+
+  return prev;
+}
+
+2️⃣2️⃣ Add Two Numbers (Linked List)
+
+var addTwoNumbers = function (l1, l2) {
+  let dummy = new ListNode(0);
+  let current = dummy;
+  let carry = 0;
+
+  while (l1 || l2 || carry) {
+    const sum = (l1?.val ?? 0) + (l2?.val ?? 0) + carry;
+    carry = Math.floor(sum / 10);
+
+    current.next = new ListNode(sum % 10);
+    current = current.next;
+
+    l1 = l1?.next;
+    l2 = l2?.next;
+  }
+
+  return dummy.next;
+};
+
+2️⃣3️⃣ Largest Number From Array
+
+function formLargestNumber(arr) {
+  if (!arr.length) return "";
+
+  const sorted = arr.map(String).sort((a, b) => (b + a).localeCompare(a + b));
+  const result = sorted.join("");
+
+  return result.replace(/^0+/, "") || "0";
+}
+
+2️⃣4️⃣ Power of Two (Bitwise)
+
+function isPowerOfTwo(n) {
+  return n > 0 && (n & (n - 1)) === 0;
+}
+
+2️⃣5️⃣ Maximum Subarray (Kadane’s Algorithm)
+
+function maxSubArray(nums) {
+  let current = nums[0];
+  let max = nums[0];
+
+  for (let i = 1; i < nums.length; i++) {
+    current = Math.max(nums[i], current + nums[i]);
+    max = Math.max(max, current);
+  }
+
+  return max;
+}
+
+2️⃣6️⃣ First Missing Positive
+
+function firstMissingPositive(nums) {
+  const n = nums.length;
+
+  for (let i = 0; i < n; i++) {
+    while (
+      nums[i] > 0 &&
+      nums[i] <= n &&
+      nums[nums[i] - 1] !== nums[i]
+    ) {
+      [nums[i], nums[nums[i] - 1]] = [nums[nums[i] - 1], nums[i]];
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    if (nums[i] !== i + 1) return i + 1;
+  }
+
+  return n + 1;
+}
+
+2️⃣7️⃣ Counter Using Closures
+
+function makeCounter(initial = 0) {
+  let count = initial;
+
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    reset: () => (count = initial),
+    getValue: () => count
+  };
+}
+
+2️⃣8️⃣ Array Chunking
+
+function chunkArray(arr, size) {
+  if (size <= 0) throw new Error("Size must be > 0");
+
+  const result = [];
+  for (let i = 0; i < arr.length; i += size) {
+    result.push(arr.slice(i, i + size));
+  }
+  return result;
+}
+
+2️⃣9️⃣ Reverse String Keeping Special Characters Fixed
+
+function reverseStringWithFixedPositions(str) {
+  const chars = str.split('');
+  let left = 0, right = chars.length - 1;
+
+  while (left < right) {
+    if (!/[a-zA-Z]/.test(chars[left])) left++;
+    else if (!/[a-zA-Z]/.test(chars[right])) right--;
+    else {
+      [chars[left], chars[right]] = [chars[right], chars[left]];
+      left++;
+      right--;
+    }
+  }
+
+  return chars.join('');
+}
+
+3️⃣0️⃣ Smallest Word in a String
+
+function smallestWord(str) {
+  const words = str.split(" ");
+  let smallest = words[0];
+
+  for (let w of words) {
+    if (w.length < smallest.length) smallest = w;
+  }
+  return smallest;
+}
+
+3️⃣1️⃣ Bubble Sort (Ascending)
+
+function bubbleSort(arr) {
+  const n = arr.length;
+
+  for (let i = 0; i < n - 1; i++) {
+    let swapped = false;
+
+    for (let j = 0; j < n - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        swapped = true;
+      }
+    }
+
+    if (!swapped) break;
+  }
+
+  return arr;
+}
+
+3️⃣2️⃣ Remove Extra Spaces Between Words
+
+function removeExtraSpaces(str) {
+  return str.trim().replace(/\s+/g, ' ');
+}
+
+
+- [ ] isPalindrome with number
+
+function isPalindrome(x) {
+  if (x < 0) return false;
+
+  let original = x;
+  let reversed = 0;
+
+  while (x > 0) {
+    const digit = x % 10;
+    reversed = reversed * 10 + digit;
+    x = Math.floor(x / 10);
+  }
+
+  return original === reversed;
+}
+
+
+console.log(isPalindrome(121))
+
+
+Optimized code
+
+var isPalindrome = function(x) {
+    if (x < 0 || x !== 0 && x % 10 === 0) return false;
+
+    let reversed = 0;
+
+    while(x > reversed) {
+        reversed = x % 10 + reversed * 10;
+        x = Math.floor(x / 10);
+    }
+
+    return x === reversed || x === Math.floor(reversed / 10);
+};
+
+- [ ] Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order. You must write an algorithm with O(log n) runtime complexity.
+
+var searchInsert = function(nums, target) {
+  let left = 0;
+  let right = nums.length - 1;
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+
+    if (nums[mid] === target) {
+      return mid;
+    } else if (nums[mid] < target) {
+      left = mid + 1;
+    } else {
+      right = mid - 1;
+    }
+  }
+
+  return left;
+};
+
+console.log(searchInsert([1,3,5,6], 5))
+
+- [ ] Given a string s consisting of words and spaces, return the length of the last word in the string. A word is a maximal substring consisting of non-space characters only.
+
+var lengthOfLastWord = function(s) {
+    const words = s.trim().split(" ");
+    return words[words.length - 1].length;
+};
+
+Console.log(lengthOfLastWord("   fly me   to   the moon  “))
+
+

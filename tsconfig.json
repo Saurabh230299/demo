@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "app/components/Counter.tsx", "app/components/Login.js", "app/components/PaginationPage.js", "app/components/Search.tsx", "app/components/Weather.js"  ],
   "exclude": ["node_modules"]
 }
